@@ -1,0 +1,1 @@
+t_ms=83292 baud=19200 ID=0x12 PID=0x92 status=ECHO_ONLY break_artifact=00 echo=55,92 response_raw=- length=unknown checksum=unknown

@@ -1,0 +1,4 @@
+/work/
+/build/
+*.exe
+__pycache__/
