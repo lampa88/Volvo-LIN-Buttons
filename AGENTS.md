@@ -17,3 +17,17 @@ Gäller Codex, ChatGPT och andra medverkande agenter i detta repository. GitHub 
 - Uppdatera issue med resultat och kvarstående prov; stäng först när dess kriterier är uppfyllda. Återrapportera med kort sammanfattning, testresultat, länkar och eventuell väntan på användaren.
 
 Säkerhetskritisk styrning kräver separat verifiering; simulering eller lyckad kompilering är inte godkännande för drift.
+
+## Gemensamma regler för projektarbetet
+
+1. Läs `STATUS.md` och `DECISIONS.md` innan du påbörjar nytt arbete.
+2. Kontrollera befintliga arbetsgrenar, issues och pull requests för att undvika dubbelarbete.
+3. Uppdatera `STATUS.md` i samma arbetsgren som implementationen.
+4. Dokumentera konstruktionsbeslut i `DECISIONS.md` eller i det beslutsregister som filen hänvisar till.
+5. Ändra tidigare fastställda beslut endast efter godkännande.
+6. Skilj uppmätta värden, tillverkarspecifikationer, beräkningar och uppskattningar åt.
+7. Skilj simulering, kompilering, kodtest, bänkprov och fysisk verifiering åt.
+8. Dokumentera lokalt arbete som ännu inte publicerats och ange var det finns.
+9. Skilj planerade inköp, beställt material och mottaget material åt.
+10. Redovisa blockerare, nästa prioriterade steg och vad Christoffer behöver göra.
+11. Gör inga automatiska sammanfogningar utan godkännande.
