@@ -3,13 +3,19 @@
 #include "driver/uart.h"
 #include "lin_protocol.h"
 
-// Verify these exposed pins against the actual Waveshare board revision.
+// The default is the verified v0.2 wiring. The opt-in profile is for bench testing.
+#ifdef LAMPAS_SHARED_S3_LIN
+constexpr int LIN_TX = 4;
+constexpr int LIN_RX = 5;
+constexpr uart_port_t LIN_UART = UART_NUM_2;
+#else
 constexpr int LIN_TX = 17;
 constexpr int LIN_RX = 18;
-constexpr int LIN_EN = 16;
-constexpr int LIN_BAUD = 19200; // Starting hypothesis, not a measured value.
-constexpr unsigned RESPONSE_WINDOW_MS = 25;
 constexpr uart_port_t LIN_UART = UART_NUM_1;
+#endif
+constexpr int LIN_EN = 16;
+constexpr int LIN_BAUD = 19200;
+constexpr unsigned RESPONSE_WINDOW_MS = 25;
 static rmt_channel_handle_t headerTx;
 static rmt_encoder_handle_t headerEncoder;
 static rmt_symbol_word_t headerSymbols[LIN_HEADER_SYMBOLS];
@@ -155,7 +161,7 @@ void loop() {
     Serial.println("Invalid command; TX disabled. Example: poll 18 0 30 500");
     return;
   }
-  digitalWrite(LIN_EN, HIGH); // UART TX is already idle high.
+  digitalWrite(LIN_EN, HIGH); // RMT TX is already idle high.
   delay(10);
   Serial.println("Polling; send stop followed by Enter to stop.");
   for (unsigned i = 0; i < count; ++i) {

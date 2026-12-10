@@ -22,3 +22,14 @@ Utgå från märkning och uppmätta funktioner på det egna exemplaret. Håll bi
 Det befintliga Python-verktyget `tools/lin-button-capture.py` använder pyserial och COM4 och sparar i `work/<namn>/`. Skapa `work/` och kör `python tools/lin-button-capture.py <nytt-namn>` från reporoten. Verktyget läser `0x07`, `0x09` och `0x10`, loggar etappen från `phase.txt` i fångstmappen och stannar vid etappen `slut` eller efter högst tre minuter.
 
 Projektets egen kod omfattas av [MIT-licensen](LICENSE).
+
+## Prova den gemensamma stiftplanen separat
+
+Bygg den fristående skissen med profilen `LAMPAS_SHARED_S3_LIN` för att prova RMT TX på GPIO4, UART2 RX på GPIO5 och EN på GPIO16. Ordinarie bygge använder fortfarande de bänkverifierade GPIO17/18 med UART1. Välj kortalternativen från byggavsnittet ovan. Exempel med Arduino CLI från repots rot.
+
+```sh
+arduino-cli compile --fqbn esp32:esp32:esp32s3:FlashSize=16M,CDCOnBoot=default,PSRAM=disabled \
+  --build-property compiler.cpp.extra_flags=-DLAMPAS_SHARED_S3_LIN lin-ratt-bankprov-v0_2
+```
+
+Stäng av bänkmatningen innan TXD/RXD flyttas. Använd samma pull-up, matning och jord som i den tidigare bänkkopplingen. Kör först adaptereko, därefter `poll 7 7 10 100` med knappblocken anslutna. Jämför PID, datalängd, utökad checksumma och byte/bit för varje knapp mot [knappmappningen](docs/knappmappning.md). Kör sedan [CAN-Dash:s gemensamma bänkbygge](https://github.com/lampa88/Can-dash/pull/3) för prov med GPS och CAN samtidigt. Fysisk stiftning återstår att bekräfta. [Arbetsärende #2](https://github.com/lampa88/Volvo-LIN-Buttons/issues/2).
