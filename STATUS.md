@@ -9,3 +9,7 @@ Uppdaterad 2026-12-05 av Codex efter inventering av den färdiga bänkskissen oc
 ## Gemensamma arbetsregler 2026-12-10
 
 De gemensamma arbetsreglerna har kompletterats i [AGENTS.md](AGENTS.md). Förslaget gäller projektets arbetssätt. Nästa steg är Christoffers granskning av ändringen.
+
+## Gemensam ESP32-S3-bänk 2026-12-10
+
+V0.2 har ett opt-in-bygge för RMT TX GPIO4, UART2 RX GPIO5 och EN GPIO16. Ordinarie bygge använder den provade kopplingen på GPIO17/18 och UART1. GCC-protokollprovet och Arduino-byggena för båda stiftprofilerna passerade på Linux. Christoffer provar omkopplad LIN separat och sedan tillsammans med GPS och CAN. [Testlista](docs/testresultat.md) · [Arbetsärende #2](https://github.com/lampa88/Volvo-LIN-Buttons/issues/2).

@@ -39,3 +39,10 @@ Loggutdragen bevarar relativa tider, provfaser, ID, PID, råbytes och checksumme
 - [ ] Identifiera och verifiera eventuell styrning av knappbelysningen på den isolerade bänken.
 - [ ] Verifiera integration med MaxxECU som ett separat prov.
 - [ ] Utvärdera installation och kablage i en separat uppgift.
+
+## Samordnad stiftprofil · 2026-12-10
+
+- [x] Linux, GCC C++11 med `-Wall -Wextra -Werror`. PID, checksumma, headertiming och ekotolkning passerade.
+- [x] Skissen byggd på Linux med Arduino-ESP32 3.3.8 för ESP32-S3, 16 MB flash och CH343-konsol. Standardprofil och UART2-profil byggde.
+- [ ] Christoffer: bekräfta GPIO4/5/16 på faktisk kortrevision. På isolerad bänk, prova EN vid reset, adaptereko och `poll 7 7 10 100`. Jämför giltiga 0x07-svar och tryck, håll och släpp för alla 14 knappar mot det tidigare provet.
+- [ ] Prova samtidigt med GPS på UART1 och passiv CAN enligt [gemensamma bänkprovet](https://github.com/lampa88/Can-dash/pull/3). Logga bortfall, återkomst och knappförändringar i [arbetsärende #2](https://github.com/lampa88/Volvo-LIN-Buttons/issues/2).
